@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>.клерти // DEMO HUB — Новорічна обнова</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Design tokens and festive dark indigo palette */
+    :root {
+      --bg-dark: #090915;
+      --bg-deep: #151030;
+      --glass: rgba(24, 21, 52, 0.86);
+      --glass-strong: rgba(29, 25, 62, 0.96);
+      --border: rgba(155, 145, 255, 0.22);
+      --border-strong: rgba(155, 145, 255, 0.4);
+      --text: #f5f6ff;
+      --muted: #9899bd;
+      --accent: #7c68ff;
+      --accent-2: #5b8cff;
+      --gold: #ffcf4a;
+      --green: #22e58b;
+      --red: #ff476e;
+      --cyan: #35d6ff;
+      --purple: #be61ff;
+      --mythic: #ff4fb8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(124, 104, 255, 0.25) 0%, transparent 44%),
+        radial-gradient(circle at 86% 14%, rgba(53, 214, 255, 0.14) 0%, transparent 42%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-dark) 52%, #070711 100%);
+    }
+
+    .font-brand {
+      font-family: 'Unbounded', 'Inter', sans-serif;
+    }
+
+    /* Ambient New Year Snowfall Layer */
+    #snowLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -16px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 35%, rgba(195, 240, 255, 0.55) 100%);
+      box-shadow: 0 0 6px rgba(185, 236, 255, 0.65);
+      pointer-events: none;
+      will-change: transform;
+      animation-name: snowFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -16px, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(var(--drift, 14px), 50dvh, 0) scale(0.95);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 14px) * -0.4), calc(100dvh + 24px), 0) scale(1);
+      }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100dvh;
+      padding: calc(10px + env(safe-area-inset-top)) 12px calc(108px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-elevated {
+      background: var(--glass-strong);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .topbar {
+      position: sticky;
+      top: calc(6px + env(safe-area-inset-top));
+      z-index: 40;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Branded Logo & Golden Swoosh */
+    .brand-logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
+      position: relative;
+    }
+
+    .brand-logo-text {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 15%, #e8ebff 65%, #ffda75 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(124, 104, 255, 0.45));
+    }
+
+    .brand-swoosh {
+      width: 100%;
+      height: 8px;
+      margin-top: -1px;
+      display: block;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(34, 229, 139, 0.7);
+      animation: pulseGreen 1.8s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(34, 229, 139, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 229, 139, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 229, 139, 0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Live Ticker */
+    .ticker-viewport { overflow: hidden; position: relative; }
+    .ticker-track {
+      display: flex;
+      gap: 8px;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Rarity Styles */
+    .rarity-common { border-color: rgba(148, 163, 184, 0.45); box-shadow: inset 0 0 14px rgba(148, 163, 184, 0.08); }
+    .rarity-rare { border-color: rgba(53, 214, 255, 0.62); box-shadow: inset 0 0 18px rgba(53, 214, 255, 0.14); }
+    .rarity-epic { border-color: rgba(190, 97, 255, 0.68); box-shadow: inset 0 0 20px rgba(190, 97, 255, 0.18); }
+    .rarity-legendary { border-color: rgba(255, 207, 74, 0.78); box-shadow: inset 0 0 22px rgba(255, 207, 74, 0.2); }
+    .rarity-mythic { border-color: rgba(255, 79, 184, 0.85); box-shadow: inset 0 0 24px rgba(255, 79, 184, 0.26); }
+
+    .badge-common { background: rgba(148, 163, 184, 0.22); color: #cbd5e1; }
+    .badge-rare { background: rgba(53, 214, 255, 0.2); color: #7ce6ff; }
+    .badge-epic { background: rgba(190, 97, 255, 0.24); color: #e2b5ff; }
+    .badge-legendary { background: rgba(255, 207, 74, 0.24); color: #ffe082; }
+    .badge-mythic { background: rgba(255, 79, 184, 0.28); color: #ff99d6; }
+
+    /* Festive New Year Hero Banner */
+    .hero-banner {
+      background:
+        radial-gradient(circle at 82% 24%, rgba(53, 214, 255, 0.30) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(255, 207, 74, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, #211d54 0%, #152552 55%, #1c1640 100%);
+      border: 1px solid rgba(155, 224, 255, 0.38);
+      box-shadow: 0 12px 32px rgba(10, 14, 42, 0.55);
+    }
+
+    .festive-snowcap {
+      position: relative;
+      border-top: 2px solid rgba(215, 246, 255, 0.75);
+    }
+
+    /* Dedicated Roulette Strip with Top/Bottom Triangle Pointers */
+    .roulette-window {
+      position: relative;
+      overflow: hidden;
+      height: 132px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(13, 12, 29, 0.96), rgba(20, 18, 44, 0.96));
+      border: 1px solid rgba(160, 148, 255, 0.32);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .roulette-tri-top {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 13px solid #ffcf4a;
+      z-index: 15;
+      filter: drop-shadow(0 2px 8px rgba(255, 207, 74, 0.9));
+    }
+
+    .roulette-tri-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 13px solid #ffcf4a;
+      z-index: 15;
+      filter: drop-shadow(0 -2px 8px rgba(255, 207, 74, 0.9));
+    }
+
+    .roulette-center-glow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 106px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(255, 207, 74, 0.08), transparent);
+      border-left: 1px dashed rgba(255, 207, 74, 0.25);
+      border-right: 1px dashed rgba(255, 207, 74, 0.25);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .roulette-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 100%;
+      padding: 0 14px;
+      will-change: transform;
+    }
+
+    /* Upgrade Wheel */
+    .upgrade-wheel {
+      width: 224px;
+      height: 224px;
+      border-radius: 9999px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(124, 104, 255, 0.3);
+    }
+
+    .upgrade-wheel-inner {
+      width: 170px;
+      height: 170px;
+      border-radius: 9999px;
+      background: #121028;
+      border: 1px solid rgba(160, 148, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .wheel-pointer-wrap {
+      position: absolute;
+      inset: 0;
+      transition: transform 2.8s cubic-bezier(0.14, 0.88, 0.22, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .wheel-needle {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 19px solid #ffcf4a;
+      filter: drop-shadow(0 0 8px rgba(255, 207, 74, 0.9));
+    }
+
+    /* Mines 5x5 Grid */
+    .mines-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mine-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1b173d, #110f26);
+      border: 1px solid rgba(155, 145, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mine-tile:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+
+    .mine-tile.safe {
+      background: linear-gradient(145deg, rgba(34, 229, 139, 0.28), rgba(18, 52, 42, 0.85));
+      border-color: rgba(34, 229, 139, 0.72);
+      color: #22e58b;
+    }
+
+    .mine-tile.boom {
+      background: linear-gradient(145deg, rgba(255, 71, 110, 0.36), rgba(62, 14, 28, 0.9));
+      border-color: rgba(255, 71, 110, 0.88);
+      color: #ff9bb0;
+    }
+
+    .mine-tile.revealed-mine {
+      background: rgba(255, 71, 110, 0.14);
+      border-color: rgba(255, 71, 110, 0.35);
+      opacity: 0.72;
+    }
+
+    .mine-tile.revealed-gem {
+      background: rgba(34, 229, 139, 0.1);
+      border-color: rgba(34, 229, 139, 0.28);
+      opacity: 0.65;
+    }
+
+    /* Bonus Wheel */
+    .bonus-wheel-wrap {
+      position: relative;
+      width: 236px;
+      height: 236px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bonus-wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: conic-gradient(
+        #7c68ff 0deg 45deg,
+        #22e58b 45deg 90deg,
+        #ffcf4a 90deg 135deg,
+        #35d6ff 135deg 180deg,
+        #be61ff 180deg 225deg,
+        #ff476e 225deg 270deg,
+        #22e58b 270deg 315deg,
+        #ffcf4a 315deg 360deg
+      );
+      border: 3px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 0 36px rgba(124, 104, 255, 0.38);
+      transition: transform 3.1s cubic-bezier(0.12, 0.88, 0.2, 1);
+      position: relative;
+    }
+
+    .bonus-wheel-center {
+      position: absolute;
+      width: 76px;
+      height: 76px;
+      border-radius: 9999px;
+      background: #121029;
+      border: 2px solid rgba(255, 207, 74, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .bonus-pointer-top {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid #ffcf4a;
+      z-index: 10;
+      filter: drop-shadow(0 3px 10px rgba(255, 207, 74, 0.95));
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 0 12px calc(10px + env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      background: rgba(24, 21, 52, 0.96);
+      border: 1px solid rgba(160, 148, 255, 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    .nav-btn {
+      position: relative;
+      border-radius: 18px;
+      transition: all 0.2s ease;
+      color: var(--muted);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(124, 104, 255, 0.36), rgba(91, 140, 255, 0.26));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(160, 148, 255, 0.45);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 5, 14, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #211d49 0%, #110f26 100%);
+      border: 1px solid rgba(160, 148, 255, 0.34);
+      padding: 16px;
+      box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c68ff 0%, #5b8cff 100%);
+      box-shadow: 0 6px 20px rgba(108, 108, 255, 0.38);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.45; pointer-events: none; }
+
+    .toast-msg {
+      position: fixed;
+      top: calc(74px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- AMBIENT NEW YEAR SNOWFALL -->
+  <div id="snowLayer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- STICKY TOP HEADER -->
+    <header class="topbar glass-elevated festive-snowcap rounded-2xl px-3 py-2 flex items-center justify-between gap-2 w-full mb-3.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- Back Button (visible only inside dedicated game/case screens) -->
+        <button id="headerBackBtn" onclick="returnToHub()" class="hidden shrink-0 bg-white/10 hover:bg-white/15 border border-white/15 rounded-full px-3 py-1.5 text-xs font-extrabold text-white active:scale-95 transition">
+          ← Назад
+        </button>
+
+        <!-- Brand Logo (visible on main hub) -->
+        <div id="headerLogoWrap" class="brand-logo-wrap shrink-0">
+          <span class="brand-logo-text text-lg sm:text-xl">.клерти</span>
+          <svg class="brand-swoosh" viewBox="0 0 120 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 9C36 2 84 2 116 8" stroke="url(#swooshGradSm)" stroke-width="3" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="swooshGradSm" x1="4" y1="9" x2="116" y2="8" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffcf4a"/>
+                <stop offset="0.6" stop-color="#ff9f43"/>
+                <stop offset="1" stop-color="#ffcf4a" stop-opacity="0.15"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Festive New Year Pill -->
+        <span id="headerNyBadge" class="hidden sm:inline-flex items-center gap-1 bg-[#35d6ff]/15 border border-[#35d6ff]/35 text-[#9be8ff] rounded-full px-2 py-0.5 text-[10px] font-extrabold shrink-0">
+          🎄 Новий рік
+        </span>
+
+        <div id="headerOnlinePill" class="flex items-center gap-1.5 bg-[#0f1024]/85 border border-white/10 rounded-full px-2 py-0.5 shrink-0">
+          <span class="pulse-dot"></span>
+          <span id="onlineCounter" class="text-[11px] font-bold text-[#22e58b]">758</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="muteBtn" title="Звук" class="w-8 h-8 rounded-full bg-[#12112a] border border-white/10 flex items-center justify-center text-sm hover:border-[#9b8cff]/50 transition">
+          🔊
+        </button>
+        <div class="flex items-center gap-1 bg-[#12112a] border border-[#ffcf4a]/35 rounded-full px-2.5 py-1">
+          <span class="text-[#ffcf4a] text-xs">★</span>
+          <span id="balanceDisplay" class="text-xs sm:text-sm font-extrabold text-white">1 000</span>
+        </div>
+        <button id="refillBtn" class="btn-primary text-white text-xs font-extrabold px-2.5 py-1.5 rounded-full">
+          +500
+        </button>
+        <button id="openInventoryBtn" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-[#7c68ff] to-[#ff4fb8] p-[2px] shrink-0 active:scale-95 transition">
+          <div class="w-full h-full rounded-full bg-[#161333] flex items-center justify-center text-base">
+            👤
+          </div>
+          <span id="invBadgeCount" class="absolute -bottom-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#22e58b] text-[#08150f] text-[10px] font-black flex items-center justify-center border border-[#121028]">
+            0
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEWS -->
+    <main class="w-full max-w-6xl mx-auto">
+      <!-- ==================== HUB: ІГРИ ==================== -->
+      <section id="view-games" class="space-y-3.5">
+        <!-- FESTIVE NEW YEAR HERO BANNER -->
+        <div class="hero-banner festive-snowcap rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="max-w-[72%]">
+              <div class="inline-flex items-center gap-1.5 bg-[#35d6ff]/15 border border-[#9be8ff]/35 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#9be8ff] mb-2">
+                🎄 Новорічна обнова • Сніжний сезон
+              </div>
+              <h1 class="font-brand text-lg sm:text-2xl font-black tracking-tight text-white leading-tight">
+                ЗИМОВИЙ ТУРНІР
+              </h1>
+              <p class="text-xs sm:text-sm text-[#c7cbff] mt-1 font-medium">
+                3 000 демо-NFT на 3 млн ★ • З Новим роком у .клерти!
+              </p>
+              <button id="openTournamentBtn" class="mt-3 btn-primary text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full inline-flex items-center gap-1.5">
+                До турніру <span>›</span>
+              </button>
+            </div>
+            <div class="text-6xl sm:text-7xl select-none drop-shadow-[0_8px_22px_rgba(53,214,255,0.45)] shrink-0">
+              🎄
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE DROP TICKER -->
+        <div class="glass-card rounded-2xl p-2 flex items-center gap-2 overfl
